@@ -24,14 +24,17 @@ def register():
     db.session.commit()
     return jsonify({"message": "User registered successfully"}), 201
 
+
 @auth_bp.route('/login', methods=['POST'])
 def login():
     data = request.json
     user = User.query.filter_by(username=data['username']).first()
 
     if user and check_password_hash(user.password_hash, data['password']):
-        # Create token with user ID and Role
-        access_token = create_access_token(identity={'id': user.id, 'role': user.role})
+        access_token = create_access_token(
+            identity=str(user.id), 
+            additional_claims={"role": user.role}
+        )
         return jsonify(access_token=access_token, role=user.role), 200
     
     return jsonify({"error": "Invalid credentials"}), 401
