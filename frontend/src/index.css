@@ -1,0 +1,153 @@
+/* --- 1. MODERN TECH FONT (Inter) --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- 2. KEYFRAME ANIMATIONS --- */
+/* Slow shifting background clouds */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Smooth slide up and fade in for cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Breathing glow effect for primary buttons */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 4px 25px rgba(139, 92, 246, 0.8); }
+  100% { box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
+}
+
+/* Subtle side-to-side float for decorative elements or icons */
+@keyframes subtleFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+/* --- 3. GLOBAL STYLES --- */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: #e2e8f0; /* Slate 200 */
+  
+  /* ANIMATED DEEP MIDNIGHT BLUE BACKGROUND */
+  background-color: #0f172a; 
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+  background-size: 200% 200% !important;
+  animation: gradientMove 12s ease infinite !important;
+}
+
+/* --- 4. GLASSY CARDS WITH ENTRANCE ANIMATION --- */
+.card {
+  background: rgba(30, 41, 59, 0.7) !important; /* Slate 800 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+  
+  /* TRIGGER ENTRANCE ANIMATION ON LOAD */
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(139, 92, 246, 0.5) !important; 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* --- 5. HEADERS & TITLES --- */
+h1, h2, h3, h4, h5, .card-title {
+  color: #ffffff !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  /* Adds a floating effect to headers */
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* --- 6. BUTTONS WITH PULSE --- */
+.btn {
+  border-radius: 8px !important;
+  padding: 10px 24px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  /* APPLIES BREATHING GLOW */
+  animation: pulseGlow 2.5s infinite ease-in-out !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+/* --- 7. MODERN INPUTS WITH SCALE EFFECT --- */
+.form-control {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.form-control:focus {
+  transform: scale(1.02); /* Input expands slightly when clicked */
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3) !important;
+  outline: none;
+}
+
+/* --- 8. NAVIGATION & TABLES --- */
+.navbar {
+  background: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table {
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease !important;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.alert {
+  background-color: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  animation: fadeInUp 0.5s ease-out !important;
+}
