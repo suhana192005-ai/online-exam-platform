@@ -1,31 +1,34 @@
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
-from config import Config
+from .extensions import db
 
-db = SQLAlchemy()
 jwt = JWTManager()
 
 def create_app():
     app = Flask(__name__)
-    app.config.from_object(Config)
+    
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///quizhub.db'
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config['JWT_SECRET_KEY'] = 'super-secret-key'
+    app.config.from_object('config.Config')
 
-    # Initialize extensions
+    # Allows your React app (port 3000) to securely access the Flask API (port 5000)
+    CORS(app, resources={r"/api/*": {"origins": "http://localhost:3000"}}, supports_credentials=True)
+    
     db.init_app(app)
     jwt.init_app(app)
-    CORS(app)  # Allows React to talk to Flask
 
-    # Register Blueprints (Routes)
-    from app.routes.auth import auth_bp
-    from app.routes.admin import admin_bp
-    from app.routes.student import student_bp
+    from . import models 
+    from .routes.auth import auth_bp
+    from .routes.admin import admin_bp
+    from .routes.student import student_bp
 
+    # Prefixing routes helps organize your API (e.g., /api/auth/login)
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(admin_bp, url_prefix='/api/admin')
     app.register_blueprint(student_bp, url_prefix='/api/student')
 
-    # Create Database Tables if they don't exist
     with app.app_context():
         db.create_all()
 
